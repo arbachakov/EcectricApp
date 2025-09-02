@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricApp4", "ElectricApp4\ElectricApp4.csproj", "{3F053584-4EDE-4107-A00A-DF08E4544EED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "PowerLine\Model.csproj", "{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F053584-4EDE-4107-A00A-DF08E4544EED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F053584-4EDE-4107-A00A-DF08E4544EED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F053584-4EDE-4107-A00A-DF08E4544EED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F053584-4EDE-4107-A00A-DF08E4544EED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

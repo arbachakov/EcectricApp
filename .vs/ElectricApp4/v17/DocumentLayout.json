@@ -1,0 +1,149 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\MyCoding\\ElectricApp4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|d:\\mycoding\\electricapp4\\powerline\\powerline.methods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|solutionrelative:powerline\\powerline.methods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|d:\\mycoding\\electricapp4\\electricapp4\\mainform.datagridwiew.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|solutionrelative:electricapp4\\mainform.datagridwiew.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|d:\\mycoding\\electricapp4\\electricapp4\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|solutionrelative:electricapp4\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|d:\\mycoding\\electricapp4\\electricapp4\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|solutionrelative:electricapp4\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|d:\\mycoding\\electricapp4\\electricapp4\\mainform.buttons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F053584-4EDE-4107-A00A-DF08E4544EED}|ElectricApp4\\ElectricApp4.csproj|solutionrelative:electricapp4\\mainform.buttons.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|d:\\mycoding\\electricapp4\\powerline\\powerline.fields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|solutionrelative:powerline\\powerline.fields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|d:\\mycoding\\electricapp4\\powerline\\excell.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|solutionrelative:powerline\\excell.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|d:\\mycoding\\electricapp4\\powerline\\powerline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{211D14B4-5A8E-4901-9BD3-766D7CF6FE0A}|PowerLine\\Model.csproj|solutionrelative:powerline\\powerline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainForm.Designer.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.Designer.cs",
+              "RelativeDocumentMoniker": "ElectricApp4\\MainForm.Designer.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.Designer.cs",
+              "RelativeToolTip": "ElectricApp4\\MainForm.Designer.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAswI4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T15:22:10.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.cs",
+              "RelativeDocumentMoniker": "ElectricApp4\\MainForm.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.cs",
+              "RelativeToolTip": "ElectricApp4\\MainForm.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwBUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T14:51:08.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PowerLine.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.cs",
+              "RelativeDocumentMoniker": "PowerLine\\PowerLine.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.cs",
+              "RelativeToolTip": "PowerLine\\PowerLine.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T14:48:25.537Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainForm.DataGridWiew.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.DataGridWiew.cs",
+              "RelativeDocumentMoniker": "ElectricApp4\\MainForm.DataGridWiew.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.DataGridWiew.cs",
+              "RelativeToolTip": "ElectricApp4\\MainForm.DataGridWiew.cs",
+              "ViewState": "AgIAAKMAAAAAAAAAAAAtwL0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T14:40:40.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Excell.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\PowerLine\\Excell.cs",
+              "RelativeDocumentMoniker": "PowerLine\\Excell.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\PowerLine\\Excell.cs",
+              "RelativeToolTip": "PowerLine\\Excell.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAmwE4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T13:19:34.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainForm.Buttons.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.Buttons.cs",
+              "RelativeDocumentMoniker": "ElectricApp4\\MainForm.Buttons.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\ElectricApp4\\MainForm.Buttons.cs",
+              "RelativeToolTip": "ElectricApp4\\MainForm.Buttons.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T12:58:49.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PowerLine.Methods.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.Methods.cs",
+              "RelativeDocumentMoniker": "PowerLine\\PowerLine.Methods.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.Methods.cs",
+              "RelativeToolTip": "PowerLine\\PowerLine.Methods.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAswJ0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T12:55:40.49Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PowerLine.Fields.cs",
+              "DocumentMoniker": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.Fields.cs",
+              "RelativeDocumentMoniker": "PowerLine\\PowerLine.Fields.cs",
+              "ToolTip": "D:\\MyCoding\\ElectricApp4\\PowerLine\\PowerLine.Fields.cs",
+              "RelativeToolTip": "PowerLine\\PowerLine.Fields.cs",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAkwBwBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T12:55:39.342Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
