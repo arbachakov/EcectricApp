@@ -1,0 +1,39 @@
+# Файлы сборки C#
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.cache
+
+# Файлы Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# Файлы пакетов NuGet
+packages/
+*.nupkg
+NuGet.exe
+
+# Файлы настроек
+appsettings.json
+appsettings.*.json
+*.config
+
+# Файлы операционных систем
+Thumbs.db
+.DS_Store
+
+# Файлы резервных копий
+*.backup
+*.tmp
+
+# Файлы логов
+*.log
+logs/
+
+# Файлы Excel (если они генерируются временно)
+*.tmp.xlsx
