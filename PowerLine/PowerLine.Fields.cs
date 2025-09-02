@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Drawing;
 using System.Threading.Tasks;
 using static Model.PowerLine;
 
@@ -26,34 +27,6 @@ namespace Model
         private double _voltageDrop;
         private double _resultVoltageDrop;
         private double _length;
-        private double _systemVoltage = 0.38;
-        private double _resistivity; // Удельное сопротивление (Ом/км)
-        private double _lineResistance; // Итоговое сопротивление ЛЭП (Ом)
-
-        public double Resistivity
-        {
-            get => _resistivity;
-            set
-            {
-                _resistivity = value;
-                OnPropertyChanged(nameof(Resistivity));
-                UpdateLineResistance();
-            }
-        }
-
-        public double LineResistance
-        {
-            get => _lineResistance;
-            set
-            {
-                _lineResistance = value;
-                OnPropertyChanged(nameof(LineResistance));
-                UpdateVoltageDrop(Pha, CabelCore);
-            }
-        }
-        private double _transformerPower;
-        private double _transformerResistance;
-
 
         private CabelCoreMat _CabelCoreMat;
         private Phase _pha;
@@ -71,8 +44,6 @@ namespace Model
             {
                 _CabelCoreMat = value;
                 OnPropertyChanged(nameof(CabelCore));
-                UpdateResistivityFromData(); // Обновляем при изменении материала
-                UpdateLineResistance();
                 UpdateVoltageDrop(Pha, CabelCore);
             }
         }
@@ -121,7 +92,6 @@ namespace Model
             {
                 _length = value;
                 OnPropertyChanged(nameof(Length));
-                UpdateLineResistance(); // Обновляем сопротивление при изменении длины
                 UpdateVoltageDrop(Pha, CabelCore);
             }
         }
@@ -192,18 +162,6 @@ namespace Model
             }
         }
 
-        public double SystemVoltage
-        {
-            get => _systemVoltage;
-            set
-            {
-                _systemVoltage = value;
-                OnPropertyChanged(nameof(SystemVoltage));
-                UpdateResultVoltageDrop();
-            }
-        }
-
-
 
         public string Rec
         {
@@ -255,34 +213,10 @@ namespace Model
             {
                 _section = value;
                 OnPropertyChanged(nameof(Section));
-                UpdateResistivityFromData(); // Обновляем удельное сопротивление
-                UpdateLineResistance();
                 UpdateVoltageDrop(Pha, CabelCore);
             }
         }
 
-        public double TransformerPower
-        {
-            get => _transformerPower;
-            set
-            {
-                _transformerPower = value;
-                OnPropertyChanged(nameof(TransformerPower));
-                UpdateTransformerResistance();
-            }
-        }
-
-        public double TransformerResistance
-        {
-            get => _transformerResistance;
-            set
-            {
-                _transformerResistance = value;
-                OnPropertyChanged(nameof(TransformerResistance));
-                // Убираем автоматическое обновление, чтобы пользователь мог вводить вручную
-                // UpdateResultVoltageDrop(); 
-            }
-        }
 
         private string _hintMessage = "";
         private System.Drawing.Color _hintColor = System.Drawing.Color.Black;

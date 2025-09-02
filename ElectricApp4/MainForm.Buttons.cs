@@ -23,7 +23,6 @@ namespace ElectricApp4
                 Pha = PowerLine.Phase.P3,                 // Все ЛЭП создаются трёхфазными
                 Length = 10
             };
-            powerLine.SystemVoltage = SystemVoltage;
 
             // Если это не первая ЛЭП и выбран родитель - добавляем как дочернюю
             if (_powerLines.Count > 0 && dataGridViewInput.CurrentRow?.DataBoundItem is PowerLine parent)
@@ -38,39 +37,6 @@ namespace ElectricApp4
             powerLine.CheckAndUpdateSection();
             powerLine.GetCurrentRec(powerLine.Current);
             UpdateAllHints();
-        }
-
-
-        private void UpdateVoltageButton_Click(object sender, EventArgs e)
-        {
-            UpdateAllVoltageDrops();
-        }
-
-        //Ошибка с вводом ***ERROR***
-        private void SystemVoltageButton_Click(object sender, EventArgs e)
-        {
-            if (double.TryParse(SystemVoltageTextBox.Text, out double voltage) && voltage > 0)
-            {
-                SystemVoltage = voltage;
-            }
-            else
-            {
-                MessageBox.Show("Введите корректное значение напряжения");
-            }
-        }
-
-        private void UpdateSystemVoltageLabel()
-        {
-            SystemVoltageLabel.Text = $"Напряжение системы: {SystemVoltage} кВ";
-        }
-
-        private void UpdateAllVoltageDrops()
-        {
-            foreach (var powerLine in _powerLines)
-            {
-                powerLine.SystemVoltage = SystemVoltage;
-                powerLine.UpdateResultVoltageDrop();
-            }
         }
 
         private void DeletePWButton_Click(object sender, EventArgs e)

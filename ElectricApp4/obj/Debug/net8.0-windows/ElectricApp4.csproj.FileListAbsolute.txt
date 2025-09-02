@@ -29,3 +29,4 @@ D:\MyCoding\ElectricApp4\ElectricApp4\bin\Debug\net8.0-windows\Microsoft.Extensi
 D:\MyCoding\ElectricApp4\ElectricApp4\bin\Debug\net8.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
 D:\MyCoding\ElectricApp4\ElectricApp4\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
 D:\MyCoding\ElectricApp4\ElectricApp4\bin\Debug\net8.0-windows\System.Xml.XPath.XmlDocument.dll
+D:\MyCoding\ElectricApp4\ElectricApp4\obj\Debug\net8.0-windows\ElectricApp4.Properties.Resources.resources

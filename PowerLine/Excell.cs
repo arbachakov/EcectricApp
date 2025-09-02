@@ -33,19 +33,42 @@ namespace Model
 
         public static void LoadData()
         {
-            using (var package = new ExcelPackage(_fileInfo))
+            try
             {
-                var workbook = package.Workbook;
+                using (var package = new ExcelPackage(_fileInfo))
+                {
+                    var workbook = package.Workbook;
+                    Console.WriteLine($"Загружен файл: {_fileInfo.Name}");
 
-                // Загружаем данные для меди
-                LoadCurrentTable(workbook, "CopperTable", PowerLine.CabelCoreMat.Copper);
+                    // Проверяем существование таблиц
+                    var worksheet = workbook.Worksheets[0];
+                    Console.WriteLine("Таблицы на листе:");
+                    foreach (var table in worksheet.Tables)
+                    {
+                        Console.WriteLine($"- {table.Name}: {table.Address}");
+                    }
 
-                // Загружаем данные для алюминия
-                LoadCurrentTable(workbook, "AluminumTable", PowerLine.CabelCoreMat.Aluminium);
+                    // Загружаем данные для меди
+                    LoadCurrentTable(workbook, "CopperTable", PowerLine.CabelCoreMat.Copper);
 
-                LoadResistivityTable(workbook, "ResistivityTable");
+                    // Загружаем данные для алюминия
+                    LoadCurrentTable(workbook, "AluminumTable", PowerLine.CabelCoreMat.Aluminium);
 
-                LoadTransformerTable(workbook, "TransformerTable");
+                    LoadResistivityTable(workbook, "ResistivityTable");
+                    LoadTransformerTable(workbook, "TransformerTable");
+
+                    // Проверка результатов
+                    Console.WriteLine("=== РЕЗУЛЬТАТЫ ЗАГРУЗКИ ===");
+                    Console.WriteLine($"Трансформаторов: {TransformerData.Count}");
+                    foreach (var transformer in TransformerData)
+                    {
+                        Console.WriteLine($"  {transformer.Key} кВА -> {transformer.Value} Ом");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка загрузки данных: {ex.Message}");
             }
         }
 
@@ -56,50 +79,88 @@ namespace Model
             var worksheet = workbook.Worksheets[0];
             var table = worksheet.Tables[tableName];
 
-            if (table == null) return;
+            if (table == null)
+            {
+                Console.WriteLine($"Таблица {tableName} не найдена.");
+                return;
+            }
 
-            int startRow = table.Address.Start.Row + 1;
+            Console.WriteLine($"Найдена таблица {tableName} в диапазоне: {table.Address}");
+
+            int startRow = table.Address.Start.Row + 1; // Пропускаем заголовок
             int endRow = table.Address.End.Row;
+            int powerColumn = table.Address.Start.Column;     // Столбец с мощностью
+            int resistanceColumn = powerColumn + 1;           // Столбец с сопротивлением
+
+            Console.WriteLine($"Столбцы: мощность - {powerColumn}, сопротивление - {resistanceColumn}");
 
             for (int row = startRow; row <= endRow; row++)
             {
-                double power = worksheet.Cells[row, 1].GetValue<double>();
-                double resistance = worksheet.Cells[row, 2].GetValue<double>();
+                double power = worksheet.Cells[row, powerColumn].GetValue<double>();
+                double resistance = worksheet.Cells[row, resistanceColumn].GetValue<double>();
 
-                TransformerData[power] = resistance;
+                // Проверяем, что данные валидны
+                if (power > 0 && resistance > 0)
+                {
+                    TransformerData[power] = resistance;
+                    Console.WriteLine($"Добавлен трансформатор: {power} кВА -> {resistance} Ом");
+                }
+                else if (power > 0)
+                {
+                    Console.WriteLine($"Пропущена строка {row}: мощность {power}, но сопротивление {resistance}");
+                }
             }
+
+            Console.WriteLine($"Итого загружено трансформаторов: {TransformerData.Count}");
         }
 
         private static void LoadResistivityTable(ExcelWorkbook workbook, string tableName)
         {
             ResistivityData = new Dictionary<CabelCoreMat, Dictionary<double, double>>
-            {
-                { CabelCoreMat.Copper, new Dictionary<double, double>() },
-                { CabelCoreMat.Aluminium, new Dictionary<double, double>() }
-            };
+    {
+        { CabelCoreMat.Copper, new Dictionary<double, double>() },
+        { CabelCoreMat.Aluminium, new Dictionary<double, double>() }
+    };
 
             var worksheet = workbook.Worksheets[0];
             var table = worksheet.Tables[tableName];
 
             if (table == null)
             {
-                // Добавим сообщение для отладки
-                Console.WriteLine($"Таблица {tableName} не найдена в Excel файле");
+                Console.WriteLine($"Таблица {tableName} не найдена.");
                 return;
             }
 
+            Console.WriteLine($"Найдена таблица {tableName} в диапазоне: {table.Address}");
+
             int startRow = table.Address.Start.Row + 1;
             int endRow = table.Address.End.Row;
-            int startCol = table.Address.Start.Column;
+            int sectionColumn = table.Address.Start.Column;      // Столбец с сечением
+            int cuResistivityColumn = sectionColumn + 1;         // Столбец с сопротивлением меди
+            int alResistivityColumn = sectionColumn + 2;         // Столбец с сопротивлением алюминия
+
+            Console.WriteLine($"Столбцы: сечение - {sectionColumn}, медь - {cuResistivityColumn}, алюминий - {alResistivityColumn}");
 
             for (int row = startRow; row <= endRow; row++)
             {
-                double section = worksheet.Cells[row, startCol].GetValue<double>();
-                double cuResistivity = worksheet.Cells[row, startCol + 1].GetValue<double>();
-                double alResistivity = worksheet.Cells[row, startCol + 2].GetValue<double>();
+                double section = worksheet.Cells[row, sectionColumn].GetValue<double>();
+                double cuResistivity = worksheet.Cells[row, cuResistivityColumn].GetValue<double>();
+                double alResistivity = worksheet.Cells[row, alResistivityColumn].GetValue<double>();
 
-                if (cuResistivity > 0) ResistivityData[CabelCoreMat.Copper][section] = cuResistivity;
-                if (alResistivity > 0) ResistivityData[CabelCoreMat.Aluminium][section] = alResistivity;
+                if (section > 0)
+                {
+                    if (cuResistivity > 0)
+                    {
+                        ResistivityData[CabelCoreMat.Copper][section] = cuResistivity;
+                        Console.WriteLine($"Медь: {section}мм² -> {cuResistivity} Ом/км");
+                    }
+
+                    if (alResistivity > 0)
+                    {
+                        ResistivityData[CabelCoreMat.Aluminium][section] = alResistivity;
+                        Console.WriteLine($"Алюминий: {section}мм² -> {alResistivity} Ом/км");
+                    }
+                }
             }
         }
 

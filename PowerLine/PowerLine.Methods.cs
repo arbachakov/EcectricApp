@@ -38,7 +38,6 @@ namespace Model
             {
                 // Если нет родителя, это корневая ЛЭП
                 Mark = "ЛЭП-1";
-                SystemVoltage = 0.38;
             }
             else
             {
@@ -91,7 +90,7 @@ namespace Model
             if (Parent == null)
             {
                 // Для корневой ЛЭП: напряжение системы - падение на линии
-                ResultVoltageDrop = SystemVoltage - VoltageDrop;
+                ResultVoltageDrop = Voltage - VoltageDrop;
             }
             else
             {
@@ -106,53 +105,6 @@ namespace Model
             }
         }
 
-        public void UpdateLineResistance()
-        {
-            // Сопротивление = удельное сопротивление * длина
-            LineResistance = Resistivity * Length;
-        }
-
-        public void UpdateResistivityFromData()
-        {
-            if (CabelCore == CabelCoreMat.None || Section == 0)
-            {
-                Console.WriteLine($"Не заданы материал или сечение: CabelCore={CabelCore}, Section={Section}");
-                return;
-            }
-
-            if (Excell.ResistivityData == null)
-            {
-                Console.WriteLine("ResistivityData не загружена");
-                return;
-            }
-
-            if (!Excell.ResistivityData.TryGetValue(CabelCore, out var materialData))
-            {
-                Console.WriteLine($"Нет данных для материала: {CabelCore}");
-                return;
-            }
-
-            if (!materialData.TryGetValue(Section, out double resistivity))
-            {
-                Console.WriteLine($"Нет данных для сечения {Section} мм² в материале {CabelCore}");
-                return;
-            }
-
-            Resistivity = resistivity;
-            Console.WriteLine($"Установлено удельное сопротивление: {resistivity} Ом/км для {CabelCore} {Section}мм²");
-        }
-
-        public void UpdateTransformerResistance()
-        {
-            if (TransformerPower > 0 && Excell.TransformerData.TryGetValue(TransformerPower, out double resistance))
-            {
-                TransformerResistance = resistance;
-            }
-            else
-            {
-                TransformerResistance = 0;
-            }
-        }
 
         public void CalculateUncouplingCurrentBreaker()
         {
@@ -189,7 +141,6 @@ namespace Model
             {
                 
             }
-            UpdateResistivityFromData();
 
         }
 

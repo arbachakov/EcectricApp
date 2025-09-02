@@ -13,8 +13,6 @@ namespace ElectricApp4
         private readonly StringBuilder _logMessages = new();
         private string _lastSortedColumn;
         private bool _isAscending = true;
-        private double _systemVoltage = 0.38;
-
 
         public MainForm()
         {
@@ -41,17 +39,6 @@ namespace ElectricApp4
         {
             textBoxLog.Multiline = true;
             textBoxLog.ReadOnly = true;
-        }
-
-        public double SystemVoltage
-        {
-            get => _systemVoltage;
-            set
-            {
-                _systemVoltage = value;
-                UpdateSystemVoltageLabel();
-                UpdateAllVoltageDrops();
-            }
         }
 
         // В MainForm.Designer.cs добавим обработку подсказок

@@ -36,12 +36,6 @@ namespace ElectricApp4
             AddColumn(dataGridViewInput, "dU, кВ", nameof(PowerLine.VoltageDrop));
             AddColumn(dataGridViewInput, "ΣdU, кВ", nameof(PowerLine.ResultVoltageDrop));
 
-            AddColumn(dataGridViewInput, "Мощность тр-ра, кВА", nameof(PowerLine.TransformerPower));
-            AddColumn(dataGridViewInput, "Сопр. тр-ра, Ом", nameof(PowerLine.TransformerResistance));
-
-            AddColumn(dataGridViewInput, "Уд. сопр., Ом/км", nameof(PowerLine.Resistivity));
-            AddColumn(dataGridViewInput, "Сопр. ЛЭП, Ом", nameof(PowerLine.LineResistance));
-
             dataGridViewInput.ColumnHeaderMouseClick += DataGridViewInput_ColumnHeaderMouseClick;
         }
 
@@ -71,24 +65,6 @@ namespace ElectricApp4
                     DataSource = new BindingSource(descriptions, null),
                     DisplayMember = "Value", // Отображаемое значение (текст из Description)
                     ValueMember = "Key"      // Значение для привязки (значение перечисления)
-                };
-
-                grid.Columns.Add(comboBoxColumn);
-            }
-            else if (property == nameof(PowerLine.TransformerPower))
-            {
-                var transformerPowers = Excell.TransformerData?.Keys.ToList() ?? new List<double>();
-
-                // Добавляем 0 как значение по умолчанию
-                if (!transformerPowers.Contains(0))
-                    transformerPowers.Insert(0, 0);
-
-                var comboBoxColumn = new DataGridViewComboBoxColumn
-                {
-                    HeaderText = header,
-                    DataPropertyName = property,
-                    DataSource = transformerPowers,
-                    ValueType = typeof(double)
                 };
 
                 grid.Columns.Add(comboBoxColumn);
@@ -177,35 +153,11 @@ namespace ElectricApp4
                 var powerLine = _powerLines[e.RowIndex];
                 if (powerLine != null)
                 {
-                    // Если изменилась мощность трансформатора - обновляем сопротивление
-                    if (dataGridViewInput.Columns[e.ColumnIndex].DataPropertyName == nameof(PowerLine.TransformerPower))
-                    {
-                        powerLine.UpdateTransformerResistance();
-                    }
-
                     powerLine.CheckAndUpdateSection(); // Проверяем сечение при изменении параметров
                     UpdateAllHints();
                 }
             }
         }
-
-        //private void DataGridViewInput_CellValueChanged(object sender, DataGridViewCellEventArgs e)
-        //{
-        //    if (e.RowIndex < 0 || e.ColumnIndex < 0 || e.RowIndex >= _powerLines.Count) return;
-
-        //    var powerLine = _powerLines[e.RowIndex];
-        //    if (powerLine != null)
-        //    {
-        //        // Если изменилась мощность трансформатора - обновляем сопротивление
-        //        if (e.ColumnIndex >= 0 && dataGridViewInput.Columns[e.ColumnIndex].DataPropertyName == nameof(PowerLine.TransformerPower))
-        //        {
-        //            powerLine.UpdateTransformerResistance();
-        //        }
-
-        //        powerLine.CheckAndUpdateSection();
-        //        UpdateAllHints();
-        //    }
-        //}
 
     }
 }

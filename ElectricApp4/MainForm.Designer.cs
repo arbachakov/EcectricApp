@@ -28,29 +28,41 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             dataGridViewInput = new DataGridView();
             createPWButton = new Button();
             textBoxLog = new RichTextBox();
-            SystemVoltageButton = new Button();
             DeletePWButton = new Button();
-            SystemVoltageTextBox = new TextBox();
-            SystemVoltageLabel = new Label();
+            voltageGroupBox = new GroupBox();
+            radioButton220_380 = new RadioButton();
+            radioButton230_400 = new RadioButton();
+            transformerGroupBox = new GroupBox();
+            transformerResistanceMeasuLabel = new Label();
+            tranlsformerResistanceLabel = new Label();
+            transformerResistanceTextBox = new TextBox();
+            transformerMeasuLabel = new Label();
+            transformerPowerLabel = new Label();
+            comboBox1 = new ComboBox();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dataGridViewInput).BeginInit();
+            voltageGroupBox.SuspendLayout();
+            transformerGroupBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // dataGridViewInput
             // 
             dataGridViewInput.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewInput.Location = new Point(12, 12);
+            dataGridViewInput.Location = new Point(190, 12);
             dataGridViewInput.Name = "dataGridViewInput";
-            dataGridViewInput.Size = new Size(1558, 235);
+            dataGridViewInput.Size = new Size(1102, 235);
             dataGridViewInput.TabIndex = 7;
             // 
             // createPWButton
             // 
-            createPWButton.Location = new Point(250, 258);
+            createPWButton.Location = new Point(12, 194);
             createPWButton.Name = "createPWButton";
-            createPWButton.Size = new Size(113, 42);
+            createPWButton.Size = new Size(82, 42);
             createPWButton.TabIndex = 10;
             createPWButton.Text = "Создать КЛ";
             createPWButton.UseVisualStyleBackColor = true;
@@ -58,77 +70,152 @@
             // 
             // textBoxLog
             // 
-            textBoxLog.Location = new Point(12, 306);
+            textBoxLog.Location = new Point(190, 253);
             textBoxLog.Name = "textBoxLog";
-            textBoxLog.Size = new Size(1558, 130);
+            textBoxLog.Size = new Size(1380, 159);
             textBoxLog.TabIndex = 11;
             textBoxLog.Text = "";
             // 
-            // SystemVoltageButton
-            // 
-            SystemVoltageButton.Location = new Point(475, 258);
-            SystemVoltageButton.Name = "SystemVoltageButton";
-            SystemVoltageButton.Size = new Size(214, 42);
-            SystemVoltageButton.TabIndex = 12;
-            SystemVoltageButton.Text = "Изменить напряжение системы";
-            SystemVoltageButton.UseVisualStyleBackColor = true;
-            SystemVoltageButton.Click += SystemVoltageButton_Click;
-            // 
             // DeletePWButton
             // 
-            DeletePWButton.Location = new Point(131, 258);
+            DeletePWButton.Location = new Point(100, 194);
             DeletePWButton.Name = "DeletePWButton";
-            DeletePWButton.Size = new Size(113, 42);
+            DeletePWButton.Size = new Size(82, 42);
             DeletePWButton.TabIndex = 14;
             DeletePWButton.Text = "Удалить КЛ";
             DeletePWButton.UseVisualStyleBackColor = true;
             DeletePWButton.Click += DeletePWButton_Click;
             // 
-            // UpdateVoltageButton
+            // voltageGroupBox
             // 
-            UpdateVoltageButton = new Button();
-            UpdateVoltageButton.Location = new Point(695, 258);
-            UpdateVoltageButton.Name = "UpdateVoltageButton";
-            UpdateVoltageButton.Size = new Size(113, 42);
-            UpdateVoltageButton.TabIndex = 17;
-            UpdateVoltageButton.Text = "Обновить ΣdU";
-            UpdateVoltageButton.UseVisualStyleBackColor = true;
-            UpdateVoltageButton.Click += UpdateVoltageButton_Click;
-            Controls.Add(UpdateVoltageButton);
+            voltageGroupBox.Controls.Add(radioButton220_380);
+            voltageGroupBox.Controls.Add(radioButton230_400);
+            voltageGroupBox.Location = new Point(12, 12);
+            voltageGroupBox.Name = "voltageGroupBox";
+            voltageGroupBox.Size = new Size(172, 53);
+            voltageGroupBox.TabIndex = 15;
+            voltageGroupBox.TabStop = false;
+            voltageGroupBox.Text = "Напряжение системы";
             // 
-            // SystemVoltageTextBox
+            // radioButton220_380
             // 
-            SystemVoltageTextBox.Location = new Point(369, 269);
-            SystemVoltageTextBox.Name = "SystemVoltageTextBox";
-            SystemVoltageTextBox.Size = new Size(100, 23);
-            SystemVoltageTextBox.TabIndex = 15;
+            radioButton220_380.AutoSize = true;
+            radioButton220_380.Location = new Point(88, 22);
+            radioButton220_380.Name = "radioButton220_380";
+            radioButton220_380.Size = new Size(76, 19);
+            radioButton220_380.TabIndex = 1;
+            radioButton220_380.Text = "220/380 В";
+            radioButton220_380.UseVisualStyleBackColor = true;
             // 
-            // SystemVoltageLabel
+            // radioButton230_400
             // 
-            SystemVoltageLabel.AutoSize = true;
-            SystemVoltageLabel.Location = new Point(695, 269);
-            SystemVoltageLabel.Name = "SystemVoltageLabel";
-            SystemVoltageLabel.Size = new Size(131, 15);
-            SystemVoltageLabel.TabIndex = 16;
-            SystemVoltageLabel.Text = "Напряжение системы:";
+            radioButton230_400.AutoSize = true;
+            radioButton230_400.Checked = true;
+            radioButton230_400.Location = new Point(6, 22);
+            radioButton230_400.Name = "radioButton230_400";
+            radioButton230_400.Size = new Size(76, 19);
+            radioButton230_400.TabIndex = 0;
+            radioButton230_400.TabStop = true;
+            radioButton230_400.Text = "230/400 В";
+            radioButton230_400.UseVisualStyleBackColor = true;
+            // 
+            // transformerGroupBox
+            // 
+            transformerGroupBox.Controls.Add(transformerResistanceMeasuLabel);
+            transformerGroupBox.Controls.Add(tranlsformerResistanceLabel);
+            transformerGroupBox.Controls.Add(transformerResistanceTextBox);
+            transformerGroupBox.Controls.Add(transformerMeasuLabel);
+            transformerGroupBox.Controls.Add(transformerPowerLabel);
+            transformerGroupBox.Controls.Add(comboBox1);
+            transformerGroupBox.Location = new Point(12, 71);
+            transformerGroupBox.Name = "transformerGroupBox";
+            transformerGroupBox.Size = new Size(172, 117);
+            transformerGroupBox.TabIndex = 16;
+            transformerGroupBox.TabStop = false;
+            transformerGroupBox.Text = "Трансформатор";
+            // 
+            // transformerResistanceMeasuLabel
+            // 
+            transformerResistanceMeasuLabel.AutoSize = true;
+            transformerResistanceMeasuLabel.Location = new Point(102, 86);
+            transformerResistanceMeasuLabel.Name = "transformerResistanceMeasuLabel";
+            transformerResistanceMeasuLabel.Size = new Size(34, 15);
+            transformerResistanceMeasuLabel.TabIndex = 5;
+            transformerResistanceMeasuLabel.Text = ", кВА";
+            // 
+            // tranlsformerResistanceLabel
+            // 
+            tranlsformerResistanceLabel.AutoSize = true;
+            tranlsformerResistanceLabel.Location = new Point(6, 65);
+            tranlsformerResistanceLabel.Name = "tranlsformerResistanceLabel";
+            tranlsformerResistanceLabel.Size = new Size(97, 15);
+            tranlsformerResistanceLabel.TabIndex = 4;
+            tranlsformerResistanceLabel.Text = "Сопротивление:";
+            // 
+            // transformerResistanceTextBox
+            // 
+            transformerResistanceTextBox.Location = new Point(6, 83);
+            transformerResistanceTextBox.Name = "transformerResistanceTextBox";
+            transformerResistanceTextBox.Size = new Size(90, 23);
+            transformerResistanceTextBox.TabIndex = 3;
+            // 
+            // transformerMeasuLabel
+            // 
+            transformerMeasuLabel.AutoSize = true;
+            transformerMeasuLabel.Location = new Point(82, 42);
+            transformerMeasuLabel.Name = "transformerMeasuLabel";
+            transformerMeasuLabel.Size = new Size(34, 15);
+            transformerMeasuLabel.TabIndex = 2;
+            transformerMeasuLabel.Text = ", кВА";
+            // 
+            // transformerPowerLabel
+            // 
+            transformerPowerLabel.AutoSize = true;
+            transformerPowerLabel.Location = new Point(6, 21);
+            transformerPowerLabel.Name = "transformerPowerLabel";
+            transformerPowerLabel.Size = new Size(70, 15);
+            transformerPowerLabel.TabIndex = 1;
+            transformerPowerLabel.Text = "Мощность:";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(6, 39);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(70, 23);
+            comboBox1.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(14, 253);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(170, 159);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 17;
+            pictureBox1.TabStop = false;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1582, 448);
-            Controls.Add(SystemVoltageLabel);
-            Controls.Add(SystemVoltageTextBox);
+            ClientSize = new Size(1582, 424);
+            Controls.Add(pictureBox1);
+            Controls.Add(transformerGroupBox);
+            Controls.Add(voltageGroupBox);
             Controls.Add(DeletePWButton);
-            Controls.Add(SystemVoltageButton);
             Controls.Add(textBoxLog);
             Controls.Add(createPWButton);
             Controls.Add(dataGridViewInput);
             Name = "MainForm";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)dataGridViewInput).EndInit();
+            voltageGroupBox.ResumeLayout(false);
+            voltageGroupBox.PerformLayout();
+            transformerGroupBox.ResumeLayout(false);
+            transformerGroupBox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
-            PerformLayout();
 
         }
 
@@ -136,10 +223,17 @@
         private DataGridView dataGridViewInput;
         private Button createPWButton;
         private RichTextBox textBoxLog;
-        private Button SystemVoltageButton;
         private Button DeletePWButton;
-        private TextBox SystemVoltageTextBox;
-        private Label SystemVoltageLabel;
-        private Button UpdateVoltageButton;
+        private GroupBox voltageGroupBox;
+        private RadioButton radioButton220_380;
+        private RadioButton radioButton230_400;
+        private GroupBox transformerGroupBox;
+        private Label transformerMeasuLabel;
+        private Label transformerPowerLabel;
+        private ComboBox comboBox1;
+        private Label transformerResistanceMeasuLabel;
+        private Label tranlsformerResistanceLabel;
+        private TextBox transformerResistanceTextBox;
+        private PictureBox pictureBox1;
     }
 }
