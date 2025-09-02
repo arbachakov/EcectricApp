@@ -55,7 +55,7 @@
             dataGridViewInput.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewInput.Location = new Point(190, 12);
             dataGridViewInput.Name = "dataGridViewInput";
-            dataGridViewInput.Size = new Size(1102, 235);
+            dataGridViewInput.Size = new Size(1380, 235);
             dataGridViewInput.TabIndex = 7;
             // 
             // createPWButton
