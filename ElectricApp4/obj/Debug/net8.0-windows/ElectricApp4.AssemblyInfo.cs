@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ElectricApp4")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+038358c2c7244f51c85010fc43953df682910840")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7afecce83400e38558d03482dc8bf3dea3b4c55c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ElectricApp4")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ElectricApp4")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

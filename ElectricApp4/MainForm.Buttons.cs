@@ -15,7 +15,6 @@ namespace ElectricApp4
             var powerLine = new PowerLine
             {
                 Mark = $"ЛЭП-{_powerLines.Count + 1}",
-                Voltage = 0.38,
                 Cos = 0.95,
                 Power = 10,
                 CabelCore = PowerLine.CabelCoreMat.Copper, // Все ЛЭП создаются с медными жилами
@@ -23,6 +22,8 @@ namespace ElectricApp4
                 Pha = PowerLine.Phase.P3,                 // Все ЛЭП создаются трёхфазными
                 Length = 10
             };
+
+            powerLine.UpdateVoltageFromSystem(PowerSystem);
 
             // Если это не первая ЛЭП и выбран родитель - добавляем как дочернюю
             if (_powerLines.Count > 0 && dataGridViewInput.CurrentRow?.DataBoundItem is PowerLine parent)

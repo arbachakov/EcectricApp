@@ -16,7 +16,6 @@ namespace Model
         private static readonly List<double> _nominalCurrents = new() { 6, 8, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 };
 
         private string _mark;
-        private double _voltage;
         private double _power;
         private double _cos = 0.95;
         private double _current;
@@ -28,6 +27,19 @@ namespace Model
         private double _voltageDrop;
         private double _resultVoltageDrop;
         private double _length;
+        private double _voltageFromSystem;
+
+        public double VoltageFromSystem
+        {
+            get => _voltageFromSystem;
+            set
+            {
+                _voltageFromSystem = value;
+                OnPropertyChanged(nameof(VoltageFromSystem));
+                UpdateCurrent();
+                UpdateVoltageDrop(Pha, CabelCore);
+            }
+        }
 
         private CabelCoreMat _CabelCoreMat;
         private Phase _pha;
@@ -97,18 +109,6 @@ namespace Model
             }
         }
 
-        public double Voltage
-        {
-            get => _voltage;
-            set
-            {
-                _voltage = value;
-                OnPropertyChanged(nameof(Voltage));
-                UpdateCurrent(); // Автоматический пересчет
-                
-            }
-        }
-
         public double Power
         {
             get => _power;
@@ -150,6 +150,7 @@ namespace Model
             {
                 _voltageDrop = value;
                 OnPropertyChanged(nameof(VoltageDrop));
+                UpdateResultVoltageDrop();
             }
         }
 
@@ -158,7 +159,7 @@ namespace Model
             get => _resultVoltageDrop;
             set
             {
-                _voltageDrop = value;
+                _resultVoltageDrop = value;
                 OnPropertyChanged(nameof(ResultVoltageDrop));
             }
         }

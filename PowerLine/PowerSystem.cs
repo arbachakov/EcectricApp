@@ -8,7 +8,7 @@ using static Model.PowerLine;
 
 namespace Model
 {
-    internal class PowerSystem
+    public class PowerSystem
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 

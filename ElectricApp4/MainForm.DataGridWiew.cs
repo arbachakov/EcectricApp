@@ -20,7 +20,7 @@ namespace ElectricApp4
             dataGridViewInput.AllowUserToAddRows = false;
 
             AddColumn(dataGridViewInput, "Марка", nameof(PowerLine.Mark));
-            AddColumn(dataGridViewInput, "Напряжение, кВ", nameof(PowerLine.Voltage));
+            AddColumn(dataGridViewInput, "Напряжение, кВ", nameof(PowerLine.VoltageFromSystem));
             AddColumn(dataGridViewInput, "Мощность, МВт", nameof(PowerLine.Power));
             AddColumn(dataGridViewInput, "Cos", nameof(PowerLine.Cos));
             AddColumn(dataGridViewInput, "L, км", nameof(PowerLine.Length));

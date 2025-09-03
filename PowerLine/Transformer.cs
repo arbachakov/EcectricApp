@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Model
 {
-    internal class Transformer
+    public class Transformer
     {
 
         public event PropertyChangedEventHandler? PropertyChanged;

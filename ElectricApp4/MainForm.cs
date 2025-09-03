@@ -2,6 +2,7 @@ using Model;
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing.Chart;
 using System.ComponentModel;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Windows.Forms;
 
@@ -13,6 +14,8 @@ namespace ElectricApp4
         private readonly StringBuilder _logMessages = new();
         private string _lastSortedColumn;
         private bool _isAscending = true;
+        private PowerSystem _powerSystem = new PowerSystem();
+        private Transformer _transformer = new Transformer();
 
         public MainForm()
         {
@@ -21,6 +24,7 @@ namespace ElectricApp4
             InitializeDataGridView();
             // Затем настройка данных
             SetupDataGridViews();
+            InitializeVoltageSystem();
             SetupLogTextBox();
             UpdateAllHints();
             try
@@ -34,6 +38,41 @@ namespace ElectricApp4
         }
 
 
+
+        public PowerSystem PowerSystem => _powerSystem;
+        public Transformer PowerTransformer => _transformer;
+
+        private void InitializeVoltageSystem()
+        {
+            // Связываем RadioButton с системой напряжения
+            radioButton230_400.CheckedChanged += VoltageStandard_CheckedChanged;
+            radioButton220_380.CheckedChanged += VoltageStandard_CheckedChanged;
+
+            // Устанавливаем начальное значение
+            radioButton230_400.Checked = true;
+        }
+
+        private void VoltageStandard_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radioButton230_400.Checked)
+                _powerSystem.CurrentStandard = PowerSystem.VoltageStandard.Standard230_400;
+            else
+                _powerSystem.CurrentStandard = PowerSystem.VoltageStandard.Standard220_380;
+
+            // Обновляем все ЛЭП при изменении стандарта
+            UpdateAllPowerLines();
+        }
+
+        private void UpdateAllPowerLines()
+        {
+            foreach (var powerLine in _powerLines)
+            {
+                powerLine.UpdateVoltageFromSystem(_powerSystem);
+                powerLine.UpdateCurrent();
+                powerLine.UpdateVoltageDrop(powerLine.Pha, powerLine.CabelCore);
+            }
+            UpdateAllHints();
+        }
 
         private void SetupLogTextBox()
         {

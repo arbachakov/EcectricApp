@@ -10,6 +10,10 @@ namespace Model
 {
     public partial class PowerLine
     {
+        public void UpdateVoltageFromSystem(PowerSystem powerSystem)
+        {
+            VoltageFromSystem = powerSystem.GetVoltageForPhase(Pha);
+        }
 
         public void AddChild(PowerLine child)
         {
@@ -37,7 +41,6 @@ namespace Model
         {
             if (Parent == null)
             {
-                // Если нет родителя, это корневая ЛЭП
                 Mark = "ЛЭП-1";
             }
             else
@@ -58,20 +61,20 @@ namespace Model
 
         public void UpdateCurrent()
         {
-            if (Voltage == 0.22)
+            if (Pha == Phase.P3)
             { 
-                Current = Power / (Voltage * Cos * Math.Sqrt(3)); 
+                Current = Power / (VoltageFromSystem * Cos * Math.Sqrt(3)); 
             }
-            else if (Voltage == 0.38)
+            else if (Pha == Phase.P1)
             {
-                Current = Power / (Voltage * Cos);
+                Current = Power / (VoltageFromSystem * Cos);
             }
             GetCurrentRec(Current);
         }
 
         public void UpdateVoltageDrop(Phase phase, CabelCoreMat cabelCoreMat)
         {
-            int n = 0;  double c = 0;
+            int n = 0; double c = 0;
             if (phase == Phase.P1 && cabelCoreMat == CabelCoreMat.Aluminium)
             { n = 1; c = 7.4; }
             else if (phase == Phase.P1 && cabelCoreMat == CabelCoreMat.Copper)
@@ -82,16 +85,14 @@ namespace Model
             { n = 3; c = 72.4; }
 
             VoltageDrop = Power * Length / (Section * c * n);
-            UpdateResultVoltageDrop();
         }
-
 
         public void UpdateResultVoltageDrop()
         {
             if (Parent == null)
             {
                 // Для корневой ЛЭП: напряжение системы - падение на линии
-                ResultVoltageDrop = Voltage - VoltageDrop;
+                ResultVoltageDrop = VoltageFromSystem - VoltageDrop;
             }
             else
             {
@@ -114,8 +115,6 @@ namespace Model
 
         public void CheckAndUpdateSection()
         {
-
-
             if (CabelCore == CabelCoreMat.None || LayEnv == LayingEnvironment.None || Pha == Phase.None)
             {
 
@@ -164,7 +163,6 @@ namespace Model
 
         }
 
-        // Добавим в PowerLine.Methods.cs
         public void UpdateHintMessage()
         {
             if (CabelCore == CabelCoreMat.None || LayEnv == LayingEnvironment.None || Pha == Phase.None)
